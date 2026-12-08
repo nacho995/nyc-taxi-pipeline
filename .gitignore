@@ -1,0 +1,18 @@
+# Python virtual environment
+.venv/
+__pycache__/
+*.pyc
+
+# Data lake layers — raw/processed Parquet files are large, never commit them
+data/
+
+# Spark local metadata
+spark-warehouse/
+metastore_db/
+derby.log
+
+# macOS
+.DS_Store
+
+# JetBrains IDEs (PyCharm / IntelliJ)
+.idea/
