@@ -19,6 +19,9 @@ clean = clean.withColumn(
     (unix_timestamp(col("tpep_dropoff_datetime")) - unix_timestamp(col("tpep_pickup_datetime"))) / 60,
 )
 
+# Drop trips with impossible duration (clock errors, abandoned meters)
+clean = clean.filter((col("trip_duration_min") > 0) & (col("trip_duration_min") <= 1440))
+
 print("Bronze rows:", bronze.count())
 print("Silver rows:", clean.count())
 clean.select("trip_distance", "total_amount", "passenger_count", "trip_duration_min").show(5)
